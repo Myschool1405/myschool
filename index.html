@@ -5,615 +5,521 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>سامانه مدرسه</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family: Tahoma, sans-serif; }
-  body { background:#f0f4f8; min-height:100vh; overflow-x:hidden; position:relative; color:#2c3e50; }
-#stickerBg {
-  position: fixed;
-  inset: 0;
-  background-image: url('https://i.postimg.cc/nsyc89kY/3c1-4a29-9298-34170027c2c6.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: 0;
-  animation: bgMove 20s infinite alternate ease-in-out;
-}
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+  body { min-height:100vh; overflow-x:hidden; position:relative; color:#2c3e50; background:#f0f4f8; }
+  
+  #bg-home { position:fixed; inset:0; z-index:-1; background-image: url('https://i.postimg.cc/3RRyvg06/e6a51e4e-43c1-4a29-9298-34170027c2c6.jpg'); background-size: cover; background-position: center; animation: bgZoom 20s infinite alternate ease-in-out; }
+  @keyframes bgZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+  #bg-home::after { content: ''; position: absolute; inset: 0; background: rgba(240, 244, 248, 0.85); }
 
-@keyframes bgMove {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.1); }
-        }
-  .sticker { position:absolute; font-size:55px; user-select:none; -webkit-user-select:none; cursor:grab; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.12)); will-change:transform; animation:float 4s ease-in-out infinite; }
-  .sticker:active { cursor:grabbing; }
-  @keyframes float { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-15px) rotate(5deg); } }
   .page { position:relative; z-index:2; display:none; min-height:100vh; padding:20px; flex-direction:column; align-items:center; justify-content:center; }
   .page.active { display:flex; }
-  .card { background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-radius:20px; padding:28px 22px; width:100%; max-width:420px; box-shadow:0 10px 40px rgba(0,0,0,0.12); border:1px solid rgba(255,255,255,0.6); }
-  h1 { font-size:26px; text-align:center; margin-bottom:20px; color:#2c3e50; }
-  h2 { font-size:20px; margin-bottom:16px; color:#2c3e50; }
-  .subtitle { text-align:center; color:#7f8c8d; font-size:14px; margin-bottom:20px; }
-  label { display:block; font-size:14px; margin:12px 0 6px; color:#34495e; font-weight:bold; }
-  input, select, textarea { width:100%; padding:13px 16px; font-size:15px; border:2px solid #dfe6e9; border-radius:12px; outline:none; background:#fff; transition:border-color .25s, box-shadow .25s; font-family:inherit; }
-  input:focus, select:focus, textarea:focus { border-color:#3498db; box-shadow:0 0 0 3px rgba(52,152,219,0.15); }
-  input[dir="ltr"] { direction:ltr; text-align:center; }
-  textarea { resize:vertical; min-height:100px; }
-  button { width:100%; margin-top:18px; padding:14px; font-size:16px; background:linear-gradient(135deg,#3498db,#2980b9); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; transition:transform .12s, box-shadow .2s; }
-  button:hover { box-shadow:0 6px 18px rgba(52,152,219,0.4); }
-  button:active { transform:scale(.97); }
-  button.secondary { background:linear-gradient(135deg,#95a5a6,#7f8c8d); margin-top:10px; }
-  button.success  { background:linear-gradient(135deg,#2ecc71,#27ae60); }
-  button.warn     { background:linear-gradient(135deg,#e67e22,#d35400); }
-  .btn-row { display:flex; gap:10px; }
-  .btn-row > button { flex:1; }
-  .error { color:#e74c3c; font-size:13px; margin-top:10px; min-height:18px; text-align:center; }
-  .hint  { color:#2980b9; font-size:13px; margin-top:10px; text-align:center; background:#ecf6fd; padding:10px; border-radius:10px; }
-  .role-grid { display:grid; grid-template-columns:1fr; gap:14px; width:100%; max-width:420px; }
-  .role-btn { background:rgba(255,255,255,0.95); border-radius:18px; padding:22px; display:flex; align-items:center; gap:16px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,0.1); transition:transform .15s, box-shadow .2s; border:none; color:#2c3e50; text-align:right; font-size:17px; font-weight:bold; }
-  .role-btn:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.15); }
-  .role-btn .ico { font-size:34px; }
-  .teacher-menu { display:flex; flex-direction:column; gap:12px; width:100%; max-width:420px; }
-  .item-card { background:rgba(255,255,255,0.95); border-radius:16px; padding:16px; margin-top:12px; box-shadow:0 4px 14px rgba(0,0,0,0.08); border-right:4px solid #3498db; width:100%; max-width:480px; text-align:right; }
-  .item-card.video { border-right-color:#e74c3c; }
-  .item-card.grade { border-right-color:#27ae60; }
-  .item-card .title { font-weight:bold; margin-bottom:6px; color:#2c3e50; }
-  .item-card .meta { font-size:12px; color:#7f8c8d; margin-top:6px; }
-  .item-card .body-text { margin-top:8px; font-size:14px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
-  .item-card video, .item-card img { width:100%; border-radius:10px; margin-top:8px; max-height:260px; object-fit:cover; }
+  
+  .card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-radius:20px; padding:28px 22px; width:100%; max-width:420px; box-shadow:0 10px 40px rgba(0,0,0,0.15); border: 2px solid #f39c12; }
+
+  h1 { font-size:32px; text-align:center; margin-bottom:20px; font-weight:900; color:#2c3e50; }
+  h2 { font-size:24px; margin-bottom:16px; font-weight:700; color:#2c3e50; }
+  .subtitle { text-align:center; color:#555; font-size:15px; margin-bottom:20px; font-weight:700; }
+  label { display:block; font-size:15px; margin:12px 0 6px; color:#34495e; font-weight:700; }
+input, select, textarea { width:100%; padding:14px 16px; font-size:16px; border:2px solid #ddd; border-radius:12px; outline:none; background:#fff; transition:all .3s; font-family:inherit; font-weight:700; }
+input:focus, select:focus, textarea:focus { border-color:#f39c12; box-shadow:0 0 0 3px rgba(243,156,18,0.2); }
+input[dir="ltr"] { direction:ltr; text-align:center; }
+
+button { width:100%; margin-top:18px; padding:15px; font-size:18px; background:linear-gradient(135deg,#f39c12,#e67e22); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:900; transition:transform .15s, box-shadow .2s; font-family:inherit; }
+button:active { transform:scale(.97); }
+button.secondary { background:linear-gradient(135deg,#bdc3c7,#95a5a6); }
+button.success  { background:linear-gradient(135deg,#2ecc71,#27ae60); }
+button.danger  { background:linear-gradient(135deg,#e74c3c,#c0392b); }
+
+.error { color:#e74c3c; font-size:14px; margin-top:10px; min-height:20px; text-align:center; font-weight:700; }
+
+.admin-box { position: absolute; top: 15px; left: 15px; width: 80px; height: 35px; background: rgba(255,255,255,0.3); border: 2px dashed #fff; border-radius: 8px; z-index: 100; cursor: pointer; transition: 0.3s; }
+.admin-box:hover { background: rgba(255,255,255,0.6); }
+  .role-grid { display:grid; grid-template-columns:1fr; gap:16px; width:100%; max-width:420px; }
+.role-btn { background:#fff; border-radius:18px; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; box-shadow:0 8px 25px rgba(0,0,0,0.15); transition:all .2s; border:2px solid transparent; color:#2c3e50; font-size:20px; font-weight:900; }
+.role-btn:hover { transform:translateY(-4px); border-color: #f39c12; }
+.role-content { display:flex; align-items:center; gap:15px; font-size: 30px; }
+.role-content span { font-size: 20px; font-weight: 900; color: #2c3e50; }
+
+.teacher-id-btn { background: linear-gradient(135deg, #ff9a00, #ff6a00); color: white; border-radius: 18px; padding: 18px; margin-top: 5px; display: flex; flex-direction: column; align-items: center; cursor: pointer; box-shadow: 0 8px 25px rgba(255, 106, 0, 0.4); border: 2px solid white; transition: transform 0.2s; }
+.teacher-id-btn:hover { transform: translateY(-3px); }
+.teacher-id-btn h3 { font-size: 20px; margin-bottom: 5px; font-weight: 900; color: white; }
+
+.form-bg-pattern { background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(243,156,18,0.15) 10px, rgba(243,156,18,0.15) 12px), repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,0.08) 10px, rgba(0,0,0,0.08) 12px); background-color: #fdfdfd; }
+    .teacher-menu { display:flex; flex-direction:column; gap:12px; width:100%; max-width:420px; }
+  .profile-info { background:#fff; border-radius:16px; padding:16px; width:100%; max-width:420px; margin-bottom:16px; box-shadow:0 4px 14px rgba(0,0,0,0.1); }
+  .profile-info .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:15px; font-weight: 700; }
   .scroll-area { width:100%; max-width:480px; overflow-y:auto; max-height:60vh; padding:4px; }
+  .item-card { background:#fff; border-radius:16px; padding:16px; margin-top:12px; box-shadow:0 4px 14px rgba(0,0,0,0.1); border-right:6px solid #f39c12; width:100%; max-width:480px; text-align:right; }
   .header-bar { display:flex; justify-content:space-between; align-items:center; width:100%; max-width:480px; margin-bottom:18px; }
-  .header-bar h2 { margin:0; }
-  .back-btn { background:rgba(255,255,255,0.9); border:none; width:42px; height:42px; border-radius:12px; font-size:20px; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
-  .success-icon { font-size:60px; text-align:center; margin-bottom:14px; }
+  .header-bar h2 { margin:0; font-size: 20px; color: #fff; text-shadow: 1px 1px 3px #000; }
+  .back-btn { background:#fff; border:2px solid #f39c12; width:45px; height:45px; border-radius:12px; font-size:22px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: #e67e22; font-weight: 900; transition: 0.2s; }
   .hidden { display:none !important; }
-  .welcome-name { text-align:center; color:#27ae60; font-weight:bold; margin-bottom:16px; }
-  .profile-info { background:rgba(255,255,255,0.95); border-radius:16px; padding:16px; width:100%; max-width:420px; margin-bottom:16px; box-shadow:0 4px 14px rgba(0,0,0,0.08); }
-  .profile-info .row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed #ecf0f1; font-size:14px; }
-  .profile-info .row:last-child { border-bottom:none; }
-  .profile-info .row span:first-child { color:#7f8c8d; }
-  .profile-info .row span:last-child { font-weight:bold; color:#2c3e50; }
+  .welcome-name { text-align:center; color:#2ecc71; font-weight:900; margin-bottom:16px; font-size: 18px; background: #fff; padding: 10px; border-radius: 10px; }
   .tab-btns { display:flex; gap:10px; width:100%; max-width:480px; margin-bottom:14px; }
   .tab-btns button { margin-top:0; font-size:14px; padding:12px; }
+  .acc-pic { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #f39c12; }
 </style>
 </head>
 <body>
 
-<div id="stickerBg"></div>
-
+<div id="bg-home"></div>
+<div class="admin-box" onclick="openAdminLogin()"></div>
 <div class="page active" id="page-welcome">
   <div class="card">
     <h1>👋 خوش آمدید</h1>
-    <p class="subtitle">برای ورود، شماره تلفن خود را وارد کنید</p>
+    <p class="subtitle">برای ورود به سامانه، روی دکمه زیر کلیک کنید</p>
+    <button class="success" onclick="goPage('page-signup')">ورود به سامانه</button>
+  </div>
+</div>
+
+<div class="page" id="page-signup">
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-welcome')">↩️</button>
+    <h2>ساخت اکانت</h2>
+  </div>
+  
+  <div class="card">
+    <h2 style="text-align:center; margin-bottom:20px;">ساخت اکانت / ورود</h2>
+    
+    <label>عکس پروفایل (از گالری)</label>
+    <input type="file" id="su_profile_pic" accept="image/*" style="padding: 10px;">
+    <label>انتخاب نقش</label>
+<select id="su_profile">
+  <option value="student">🎒 دانش‌آموز</option>
+  <option value="parent">👨‍👩‍👧 والدین</option>
+  <option value="teacher">👨‍🏫 معلم</option>
+</select>
+
+<label>نام کاربری</label>
+<input id="su_name" placeholder="نام شما">
+
+<label>آیدی اکانت (انگلیسی)</label>
+<input id="su_id" placeholder="مثلاً ali_ahmadi" dir="ltr">
+
+<label>رمز عبور</label>
+<input id="su_pass" type="password" placeholder="رمز عبور" dir="ltr">
+    <label>پایه تحصیلی</label>
+    <select id="su_grade">
+      <option value="هفتم">هفتم</option>
+      <option value="هشتم">هشتم</option>
+      <option value="نهم">نهم</option>
+      <option value="دهم">دهم</option>
+      <option value="یازدهم">یازدهم</option>
+      <option value="دوازدهم">دوازدهم</option>
+    </select>
+
     <label>شماره تلفن</label>
-    <input type="tel" id="phoneInput" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
-    <button onclick="requestOtp()">دریافت کد تأیید</button>
-    <div class="error" id="phoneErr"></div>
+    <input id="su_phone" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
+
+    <div class="btn-row" style="display:flex; gap:10px; margin-top:20px;">
+      <button class="success" onclick="loginAccount()">ورود</button>
+      <button class="secondary" onclick="registerAccount()">ثبت نام</button>
+    </div>
+    <div class="error" id="suErr"></div>
   </div>
 </div>
-
-<div class="page" id="page-otp">
-  <div class="card">
-    <h1>🔐 کد تأیید</h1>
-    <p class="subtitle">کد ۵ رقمی ارسال‌شده را وارد کنید</p>
-    <input type="tel" id="otpInput" placeholder="-----" maxlength="5" dir="ltr">
-    <button onclick="verifyOtp()">تأیید و ورود</button>
-    <button class="secondary" onclick="goPage('page-welcome')">تغییر شماره</button>
-    <div class="hint" id="otpHint"></div>
-    <div class="error" id="otpErr"></div>
-  </div>
-</div>
-
 <div class="page" id="page-role">
-  <h2 style="margin-bottom:24px; text-align:center; color:#2c3e50;">نقش خود را انتخاب کنید</h2>
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-signup')">↩️</button>
+    <h2>انتخاب نقش</h2>
+  </div>
   <div class="role-grid">
-    <button class="role-btn" onclick="chooseRole('student')"><span class="ico">🎒</span><span>ورود دانش‌آموز</span></button>
-    <button class="role-btn" onclick="chooseRole('parent')"><span class="ico">👨‍👩‍👧</span><span>ورود والدین</span></button>
-    <button class="role-btn" onclick="chooseRole('teacher')"><span class="ico">👨‍🏫</span><span>ورود معلم</span></button>
+    <button class="role-btn" onclick="chooseRole('student')">
+      <div class="role-content"><span>🎒</span><span>ورود دانش‌آموز</span></div>
+    </button>
+    <button class="role-btn" onclick="chooseRole('parent')">
+      <div class="role-content"><span>👨‍👩‍👧</span><span>ورود والدین</span></div>
+    </button>
+    <button class="role-btn" onclick="openTeacherPass()">
+      <div class="role-content"><span>👨‍🏫</span><span>ورود معلم</span></div>
+    </button>
+    <button class="role-btn" onclick="showAccounts()">
+      <div class="role-content"><span>👥</span><span>اکانت‌های ساخته شده</span></div>
+    </button>
+    <button class="teacher-id-btn" onclick="showTeacherIds()">
+      <h3>📋 آیدی معلم‌ها</h3>
+    </button>
   </div>
 </div>
+<div class="page" id="page-teacher-ids">
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>آیدی معلم‌ها</h2>
+  </div>
+  <div class="scroll-area" id="teacherIdsList"></div>
+</div>
 
+<div class="page" id="page-accounts">
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>اکانت‌های ساخته شده</h2>
+  </div>
+  <div class="scroll-area" id="accountsList"></div>
+</div>
 <div class="page" id="page-student-form">
-  <div class="card">
-    <h1>🎒 ورود دانش‌آموز</h1>
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>ورود دانش‌آموز</h2>
+  </div>
+  <div class="card form-bg-pattern">
     <label>نام</label><input id="s_first" placeholder="نام">
     <label>نام خانوادگی</label><input id="s_last" placeholder="نام خانوادگی">
     <label>پایه و کلاس</label><input id="s_class" placeholder="مثلاً هفتم الف">
-    <button class="success" onclick="submitStudent()">ورود به سایت</button>
-    <button class="secondary" onclick="goPage('page-role')">بازگشت</button>
+    <button class="success" onclick="submitStudent()">اتمام و ورود</button>
     <div class="error" id="sErr"></div>
   </div>
 </div>
-
 <div class="page" id="page-parent-form">
-  <div class="card">
-    <h1>👨‍👩‍👧 ورود والدین</h1>
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>ورود والدین</h2>
+  </div>
+  <div class="card form-bg-pattern">
     <label>نام</label><input id="p_first" placeholder="نام">
     <label>نام خانوادگی</label><input id="p_last" placeholder="نام خانوادگی">
-    <label>نام فرزند</label><input id="p_child" placeholder="نام فرزند">
-    <label>پایه فرزند</label><input id="p_child_class" placeholder="مثلاً هفتم الف">
-    <label>کد ملی</label><input id="p_national" placeholder="کد ملی ۱۰ رقمی" maxlength="10" dir="ltr">
+    <label>نام فرزند (از لیست)</label>
+    <select id="p_child"><option value="">در حال بارگذاری...</option></select>
+    <p class="subtitle" style="text-align:right; font-size:12px; margin-top:5px;">یا آیدی فرزند:</p>
+    <input id="p_child_id" placeholder="آیدی فرزند" dir="ltr">
     <label>شماره تلفن</label><input id="p_phone" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
-    <button class="warn" onclick="submitParentPhone()">دریافت کد تأیید</button>
-    <button class="secondary" onclick="goPage('page-role')">بازگشت</button>
+    <button class="success" onclick="submitParent()">اتمام و ورود</button>
     <div class="error" id="pErr"></div>
   </div>
 </div>
-
-<div class="page" id="page-parent-otp">
-  <div class="card">
-    <h1>🔐 کد تأیید والدین</h1>
-    <p class="subtitle">کد ارسال‌شده را وارد کنید</p>
-    <input type="tel" id="p_otp" placeholder="-----" maxlength="5" dir="ltr">
-    <button class="success" onclick="submitParentOtp()">تأیید و ورود</button>
-    <button class="secondary" onclick="goPage('page-parent-form')">بازگشت</button>
-    <div class="hint" id="p_otpHint"></div>
-    <div class="error" id="pOtpErr"></div>
-  </div>
-</div>
-
 <div class="page" id="page-teacher-form">
-  <div class="card">
-    <h1>👨‍🏫 ورود معلم</h1>
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>ورود معلم</h2>
+  </div>
+  <div class="card form-bg-pattern">
     <label>نام</label><input id="t_first" placeholder="نام">
     <label>نام خانوادگی</label><input id="t_last" placeholder="نام خانوادگی">
     <label>پایه‌های تدریس</label><input id="t_grades" placeholder="مثلاً هفتم، هشتم">
-    <label>کد ملی</label><input id="t_national" placeholder="کد ملی ۱۰ رقمی" maxlength="10" dir="ltr">
     <label>شماره تلفن</label><input id="t_phone" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
-    <button class="warn" onclick="submitTeacherPhone()">دریافت کد تأیید</button>
-    <button class="secondary" onclick="goPage('page-role')">بازگشت</button>
+    <button class="success" onclick="submitTeacher()">اتمام و ورود</button>
     <div class="error" id="tErr"></div>
-  </div>
-</div>
-
-<div class="page" id="page-teacher-otp">
-  <div class="card">
-    <h1>🔐 کد تأیید معلم</h1>
-    <p class="subtitle">کد ارسال‌شده را وارد کنید</p>
-    <input type="tel" id="t_otp" placeholder="-----" maxlength="5" dir="ltr">
-    <button class="success" onclick="submitTeacherOtp()">تأیید و ورود</button>
-    <button class="secondary" onclick="goPage('page-teacher-form')">بازگشت</button>
-    <div class="hint" id="t_otpHint"></div>
-    <div class="error" id="tOtpErr"></div>
   </div>
 </div>
 
 <div class="page" id="page-student-panel">
   <div class="header-bar">
-    <h2>🎒 پنل دانش‌آموز</h2>
     <button class="back-btn" onclick="logout()">🚪</button>
+    <h2>پنل دانش‌آموز</h2>
   </div>
   <div class="profile-info" id="studentProfile"></div>
-  <div class="tab-btns">
-    <button onclick="showStudentTab('grades')">📊 نمرات</button>
-    <button onclick="showStudentTab('homeworks')">📚 تکالیف</button>
-  </div>
+  <div class="tab-btns"><button onclick="showStudentTab('grades')">📊 نمرات</button><button onclick="showStudentTab('homeworks')">📚 تکالیف</button></div>
   <div class="scroll-area" id="studentContent"></div>
 </div>
 
 <div class="page" id="page-parent-panel">
   <div class="header-bar">
-    <h2>👨‍👩‍👧 پنل والدین</h2>
     <button class="back-btn" onclick="logout()">🚪</button>
+    <h2>پنل والدین</h2>
   </div>
   <div class="profile-info" id="parentProfile"></div>
-  <div class="tab-btns">
-    <button onclick="showParentTab('grades')">📊 نمرات فرزند</button>
-    <button onclick="showParentTab('homeworks')">📚 تکالیف</button>
-  </div>
+  <div class="tab-btns"><button onclick="showParentTab('grades')">📊 نمرات فرزند</button><button onclick="showParentTab('homeworks')">📚 تکالیف</button></div>
   <div class="scroll-area" id="parentContent"></div>
 </div>
-
 <div class="page" id="page-teacher-panel">
   <div class="header-bar">
-    <h2>👨‍🏫 پنل معلم</h2>
     <button class="back-btn" onclick="logout()">🚪</button>
+    <h2>پنل معلم</h2>
   </div>
   <div class="welcome-name" id="teacherWelcome"></div>
   <div class="teacher-menu">
-    <button class="success" onclick="goPage('page-send-grade')">📊 ارسال نمره برای والدین و دانش‌آموز</button>
+    <button class="success" onclick="goPage('page-send-grade')">📊 ارسال نمره</button>
     <button class="warn" onclick="goPage('page-send-hw')">📚 ارسال تکالیف</button>
   </div>
 </div>
-
 <div class="page" id="page-send-grade">
   <div class="header-bar">
-    <h2>📊 ارسال نمره</h2>
     <button class="back-btn" onclick="goPage('page-teacher-panel')">↩️</button>
+    <h2>ارسال نمره</h2>
   </div>
   <div class="card">
-    <label>نام دانش‌آموز</label><input id="g_first" placeholder="نام">
-    <label>نام خانوادگی دانش‌آموز</label><input id="g_last" placeholder="نام خانوادگی">
+    <label>انتخاب دانش‌آموز</label>
+    <select id="g_student"><option value="">در حال بارگذاری...</option></select>
     <label>نام درس</label><input id="g_subject" placeholder="مثلاً ریاضی">
     <label>نمره درس</label><input id="g_score" type="number" placeholder="۲۰" min="0" max="20" dir="ltr">
-    <label>شماره تلفن دانش‌آموز / والدین</label>
-    <input id="g_phone" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
-    <button class="success" onclick="sendGrade()">ارسال نمره</button>
-    <div class="error" id="gErr"></div>
+    <button class="success" onclick="sendGrade()">ارسال نمره</button><div class="error" id="gErr"></div>
   </div>
 </div>
 
 <div class="page" id="page-send-hw">
   <div class="header-bar">
-    <h2>📚 ارسال تکلیف</h2>
     <button class="back-btn" onclick="goPage('page-teacher-panel')">↩️</button>
-  </div>
-  <div class="teacher-menu">
-    <button onclick="openHwForm('text')">📝 فقط متن</button>
-    <button onclick="openHwForm('media')">🎥 فقط ویدیو / عکس</button>
-    <button onclick="openHwForm('both')">📝🎥 هر دو</button>
-  </div>
-</div>
-
-<div class="page" id="page-hw-form">
-  <div class="header-bar">
-    <h2 id="hwFormTitle">📚 ارسال تکلیف</h2>
-    <button class="back-btn" onclick="goPage('page-send-hw')">↩️</button>
+    <h2>ارسال تکلیف</h2>
   </div>
   <div class="card">
-    <label>عنوان تکلیف</label>
-    <input id="hw_title" placeholder="مثلاً تمرین فصل ۳">
-    <div id="hwTextWrap">
-      <label>متن تکلیف</label>
-      <textarea id="hw_text" placeholder="متن تکلیف را بنویسید..."></textarea>
-    </div>
-    <div id="hwMediaWrap" class="hidden">
-      <label>ویدیو یا عکس</label>
-      <input type="file" id="hw_file" accept="video/*,image/*">
-      <p class="subtitle" style="margin-top:8px;">می‌توانید ویدیو بگیرید یا از گالری انتخاب کنید</p>
-    </div>
-    <button class="success" onclick="sendHw()">ارسال تکلیف</button>
-    <div class="error" id="hwErr"></div>
+    <label>عنوان تکلیف</label><input id="hw_title" placeholder="عنوان">
+    <label>متن تکلیف</label><textarea id="hw_text" placeholder="متن تکلیف را بنویسید..."></textarea>
+    <button class="success" onclick="sendHw()">ارسال تکلیف</button><div class="error" id="hwErr"></div>
   </div>
 </div>
+<div class="page" id="page-admin">
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-welcome')">🚪</button>
+    <h2>پنل مدیریت</h2>
+  </div>
+  <div class="scroll-area" id="adminList" style="max-height: 80vh;"></div>
+</div>
 
-  <script>
-/* ====== دیتابیس ساده ====== */
+<div class="page" id="page-teacher-pass">
+  <div class="header-bar">
+    <button class="back-btn" onclick="goPage('page-role')">↩️</button>
+    <h2>ورود معلم</h2>
+  </div>
+  <div class="card">
+    <h2 style="text-align:center;">🔐 رمز ورود</h2>
+    <p class="subtitle">لطفاً رمز مخصوص معلم‌ها را وارد کنید</p>
+    <input type="password" id="t_pass_input" placeholder="رمز" dir="ltr">
+    <button class="success" onclick="checkTeacherPass()">ورود</button>
+    <div class="error" id="tPassErr"></div>
+  </div>
+</div>
+<script>
 const DB = {
   get(k, def) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } },
   set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 };
 
-/* ====== ناوبری بین صفحات ====== */
 function goPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
-/* ====== استیکرهای شناور + درگ ====== */
-(function initStickers() {
-  const emojis = ['📚','✏️','📝','📖','🖊️','📐','📏','🎒','🖍️','📓','🧮','🔬','🎨','📌','📎'];
-  const bg = document.getElementById('stickerBg');
-  emojis.forEach(emoji => {
-    const el = document.createElement('div');
-    el.className = 'sticker';
-    el.textContent = emoji;
-    el.style.left = Math.random() * (window.innerWidth - 70) + 'px';
-    el.style.top  = Math.random() * (window.innerHeight - 70) + 'px';
-    el.style.animationDelay    = Math.random() * 4 + 's';
-    el.style.animationDuration = (3 + Math.random() * 3) + 's';
-    bg.appendChild(el);
-
-    let sx, sy, ox, oy, dragging = false;
-    const start = e => {
-      dragging = true;
-      const p = e.touches ? e.touches[0] : e;
-      sx = p.clientX; sy = p.clientY;
-      ox = el.offsetLeft; oy = el.offsetTop;
-      el.style.animation = 'none'; el.style.zIndex = 100;
-      e.preventDefault();
-    };
-    const move = e => {
-      if (!dragging) return;
-      const p = e.touches ? e.touches[0] : e;
-      el.style.left = (ox + p.clientX - sx) + 'px';
-      el.style.top  = (oy + p.clientY - sy) + 'px';
-      e.preventDefault();
-    };
-    const end = () => {
-      if (!dragging) return;
-      dragging = false; el.style.zIndex = '';
-      el.style.animation = 'float ' + (3 + Math.random() * 3) + 's ease-in-out infinite';
-    };
-    el.addEventListener('mousedown', start);
-    document.addEventListener('mousemove', move);
-    document.addEventListener('mouseup', end);
-    el.addEventListener('touchstart', start, { passive: false });
-    document.addEventListener('touchmove', move, { passive: false });
-    document.addEventListener('touchend', end);
-  });
-})();
-
-/* ====== مرحله ۱: شماره + OTP ====== */
-let tempOtp = null, tempPhone = null;
-
-function requestOtp() {
-  const phone = document.getElementById('phoneInput').value.trim();
-  const err = document.getElementById('phoneErr');
-  if (!/^0\d{10}$/.test(phone)) { err.textContent = 'شماره معتبر ۱۱ رقمی وارد کنید (شروع با ۰)'; return; }
-  err.textContent = '';
-  tempPhone = phone;
-  tempOtp = String(Math.floor(10000 + Math.random() * 90000));
-  document.getElementById('otpHint').innerHTML =
-    '📱 (شبیه‌سازی پیامک) کد: <b style="font-size:18px">' + tempOtp + '</b>';
-  document.getElementById('otpErr').textContent = '';
-  goPage('page-otp');
+function openAdminLogin() {
+  const pass = prompt("رمز عبور مدیر را وارد کنید:");
+  if (pass === "Admin-Mobini5078") { renderAdminPanel(); goPage('page-admin'); } 
+  else if (pass !== null) { alert("رمز اشتباه است!"); }
 }
 
-function verifyOtp() {
-  const code = document.getElementById('otpInput').value.trim();
-  const err = document.getElementById('otpErr');
-  if (code !== tempOtp) { err.textContent = 'کد وارد شده صحیح نیست.'; return; }
-  err.textContent = '';
-  DB.set('currentPhone', tempPhone);
-  goPage('page-role');
+function renderAdminPanel() {
+  const users = DB.get('users', []);
+  const list = document.getElementById('adminList');
+  if (users.length === 0) { list.innerHTML = '<p class="subtitle" style="color:#000;">هیچ اکانتی ساخته نشده است.</p>'; return; }
+  list.innerHTML = users.map(u => `
+    <div class="item-card" style="border-right-color: #e74c3c;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        ${u.pic ? `<img src="${u.pic}" class="acc-pic">` : `<div class="acc-pic" style="background:#ddd;"></div>`}
+        <div>
+          <div class="title">${u.name} (${u.role})</div>
+          <div class="meta">آیدی: ${u.id}</div>
+          <div class="meta">پسوورد: ${u.pass}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+  function registerAccount() {
+  const name = document.getElementById('su_name').value.trim();
+  const id = document.getElementById('su_id').value.trim();
+  const pass = document.getElementById('su_pass').value.trim();
+  const profile = document.getElementById('su_profile').value;
+  const grade = document.getElementById('su_grade').value;
+  const phone = document.getElementById('su_phone').value.trim();
+  const picInput = document.getElementById('su_profile_pic');
+  const err = document.getElementById('suErr');
+
+  if (!name || !id || !pass || !phone) { err.textContent = 'لطفاً همه فیلدها را پر کنید.'; return; }
+
+  const saveUser = (picData) => {
+    const user = { name, id, pass, profile, grade, phone, role: profile, pic: picData || '', createdAt: Date.now() };
+    DB.set('currentUser', user);
+    const users = DB.get('users', []); users.push(user); DB.set('users', users);
+    err.style.color = '#2ecc71'; err.textContent = '✅ اکانت ساخته شد.';
+    setTimeout(() => { goPage('page-role'); err.textContent = ''; }, 1000);
+  };
+
+  if (picInput.files && picInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => saveUser(e.target.result);
+    reader.readAsDataURL(picInput.files[0]);
+  } else { saveUser(''); }
 }
 
-/* ====== انتخاب نقش ====== */
-function chooseRole(role) {
-  if (role === 'student') goPage('page-student-form');
-  else if (role === 'parent') goPage('page-parent-form');
-  else if (role === 'teacher') goPage('page-teacher-form');
+function loginAccount() {
+  const name = document.getElementById('su_name').value.trim();
+  const id = document.getElementById('su_id').value.trim();
+  const pass = document.getElementById('su_pass').value.trim();
+  const err = document.getElementById('suErr');
+  const users = DB.get('users', []);
+  const found = users.find(u => u.name === name && u.id === id && u.pass === pass);
+  if (found) {
+    DB.set('currentUser', found);
+    err.style.color = '#2ecc71'; err.textContent = '✅ خوش آمدید!';
+    setTimeout(() => { goPage('page-role'); err.textContent = ''; }, 1000);
+  } else { err.style.color = '#e74c3c'; err.textContent = '❌ اطلاعات ورود اشتباه است.'; }
+}
+  function chooseRole(role) { 
+  if (role === 'student') goPage('page-student-form'); 
+  else if (role === 'parent') { loadChildrenSelect(); goPage('page-parent-form'); } 
 }
 
-/* ====== ثبت‌نام دانش‌آموز ====== */
+function showAccounts() {
+  goPage('page-accounts');
+  const users = DB.get('users', []);
+  const list = document.getElementById('accountsList');
+  list.innerHTML = users.length ? users.map(u => `
+    <div class="item-card">
+      <div style="display:flex; align-items:center; gap:10px;">
+        ${u.pic ? `<img src="${u.pic}" class="acc-pic">` : `<div class="acc-pic" style="background:#ddd;"></div>`}
+        <div><div class="title">${u.name}</div><div class="meta">${u.grade || 'معلم'}</div></div>
+      </div>
+    </div>
+  `).join('') : '<p class="subtitle" style="color:#000;">هیچ اکانتی ساخته نشده است.</p>';
+          }
+  function showTeacherIds() {
+  goPage('page-teacher-ids');
+  const teachers = [
+    { name: 'آقای سرچشمه', sub: 'کار و فناوری', id: '@technology_teacher' },
+    { name: 'آقای صدری', sub: 'زبان', id: '@MrMSdr' },
+    { name: 'آقای همایون مهر', sub: 'فارسی/املا و انشا', id: '@Ab1251' },
+    { name: 'آقای خیرخواه', sub: 'آمادگی و دفاعی', id: '@akh1351' },
+    { name: 'آقای موسوی', sub: 'ریاضی', id: '@Seyed8167' },
+    { name: 'آقای پیمبرپور', sub: 'دینی/قرآن', id: '@s_h_payam' },
+    { name: 'آقای اقادوستی', sub: 'مطالعات اجتماعی', id: '@Ma_2Z_Fm' },
+    { name: 'آقای خاکپور', sub: 'عربی', id: '@m_n67hfh' }
+  ];
+  document.getElementById('teacherIdsList').innerHTML = teachers.map(t => `
+    <div class="item-card" style="border-right-color: #f39c12; background: #fff;">
+      <div class="title" style="font-size: 18px;">${t.name}</div>
+      <div class="meta">${t.sub}</div>
+      <div class="meta" style="direction: ltr; text-align: left; color: #f39c12; font-weight: bold; font-size: 16px; margin-top: 5px;">${t.id}</div>
+    </div>
+  `).join('');
+}
+
+function loadChildrenSelect() {
+  const users = DB.get('users', []).filter(u => u.role === 'student');
+  const select = document.getElementById('p_child');
+  if (users.length === 0) { select.innerHTML = '<option value="">هیچ دانش‌آموزی ثبت‌نام نکرده</option>'; return; }
+  select.innerHTML = '<option value="">انتخاب کنید...</option>' + users.map(u => `<option value="${u.id}">${u.name} - ${u.grade}</option>`).join('');
+    }
+  function openTeacherPass() {
+  document.getElementById('t_pass_input').value = '';
+  document.getElementById('tPassErr').textContent = '';
+  goPage('page-teacher-pass');
+}
+
+function checkTeacherPass() {
+  const pass = document.getElementById('t_pass_input').value.trim();
+  if (pass === '01') { goPage('page-teacher-form'); } 
+  else { document.getElementById('tPassErr').textContent = 'رمز اشتباه است!'; }
+}
+
 function submitStudent() {
   const first = document.getElementById('s_first').value.trim();
   const last  = document.getElementById('s_last').value.trim();
   const cls   = document.getElementById('s_class').value.trim();
   const err   = document.getElementById('sErr');
   if (!first || !last || !cls) { err.textContent = 'همه فیلدها الزامی است.'; return; }
-  err.textContent = '';
-  const student = { first, last, cls, phone: DB.get('currentPhone',''), role:'student', createdAt: Date.now() };
-  DB.set('currentUser', student);
-  const students = DB.get('students', []);
-  students.push(student); DB.set('students', students);
-  renderStudentPanel(student);
-  goPage('page-student-panel');
-}
-
-function renderStudentPanel(s) {
-  document.getElementById('studentProfile').innerHTML =
-    '<div class="row"><span>نام</span><span>' + s.first + ' ' + s.last + '</span></div>' +
-    '<div class="row"><span>کلاس</span><span>' + s.cls + '</span></div>' +
-    '<div class="row"><span>شماره</span><span>' + (s.phone || '-') + '</span></div>';
+  
+  document.getElementById('studentProfile').innerHTML = `<div class="row"><span>نام</span><span>${first} ${last}</span></div><div class="row"><span>کلاس</span><span>${cls}</span></div>`;
   showStudentTab('grades');
-}
-
-function showStudentTab(tab) {
-  const user = DB.get('currentUser', {});
+  goPage('page-student-panel');
+  }
+  function showStudentTab(tab) {
   const content = document.getElementById('studentContent');
   if (tab === 'grades') {
-    const all = DB.get('grades', []).filter(g => g.phone === user.phone);
-    content.innerHTML = all.length ? all.map(gradeCard).join('')
-      : '<p class="subtitle" style="text-align:center">هنوز نمره‌ای ثبت نشده است.</p>';
+    const all = DB.get('grades', []);
+    content.innerHTML = all.length ? all.map(g => `<div class="item-card grade"><div class="title">📊 ${g.subject} — نمره: ${g.score}</div><div class="meta">دانش‌آموز: ${g.studentName}</div></div>`).join('') : '<p class="subtitle" style="color:#000;">هنوز نمره‌ای ثبت نشده است.</p>';
   } else {
     const all = DB.get('homeworks', []);
-    content.innerHTML = all.length ? all.map(hwCard).join('')
-      : '<p class="subtitle" style="text-align:center">هنوز تکلیفی ارسال نشده است.</p>';
+    content.innerHTML = all.length ? all.map(h => `<div class="item-card"><div class="title">📚 ${h.title}</div><div class="body-text">${h.text}</div></div>`).join('') : '<p class="subtitle" style="color:#000;">هنوز تکلیفی ارسال نشده است.</p>';
   }
 }
 
-/* ====== ثبت‌نام والدین + OTP ====== */
-let parentDraft = null, parentOtp = null;
-
-function submitParentPhone() {
+function submitParent() {
   const first  = document.getElementById('p_first').value.trim();
   const last   = document.getElementById('p_last').value.trim();
-  const child  = document.getElementById('p_child').value.trim();
-  const cClass = document.getElementById('p_child_class').value.trim();
-  const nid    = document.getElementById('p_national').value.trim();
+  const childIdSelect = document.getElementById('p_child').value;
+  const childIdInput = document.getElementById('p_child_id').value.trim();
   const phone  = document.getElementById('p_phone').value.trim();
   const err    = document.getElementById('pErr');
-  if (!first || !last || !child || !cClass) { err.textContent = 'همه فیلدها الزامی است.'; return; }
-  if (!/^\d{10}$/.test(nid)) { err.textContent = 'کد ملی باید ۱۰ رقم باشد.'; return; }
-  if (!/^0\d{10}$/.test(phone)) { err.textContent = 'شماره تلفن معتبر نیست.'; return; }
-  err.textContent = '';
-  parentDraft = { first, last, child, cClass, nid, phone, role:'parent', createdAt: Date.now() };
-  parentOtp = String(Math.floor(10000 + Math.random() * 90000));
-  document.getElementById('p_otpHint').innerHTML =
-    '📱 (شبیه‌سازی پیامک) کد: <b style="font-size:18px">' + parentOtp + '</b>';
-  document.getElementById('pOtpErr').textContent = '';
-  goPage('page-parent-otp');
-}
-
-function submitParentOtp() {
-  const code = document.getElementById('p_otp').value.trim();
-  const err  = document.getElementById('pOtpErr');
-  if (code !== parentOtp) { err.textContent = 'کد صحیح نیست.'; return; }
-  err.textContent = '';
-  DB.set('currentUser', parentDraft);
-  const parents = DB.get('parents', []);
-  parents.push(parentDraft); DB.set('parents', parents);
-  renderParentPanel(parentDraft);
-  goPage('page-parent-panel');
-}
-
-function renderParentPanel(p) {
-  document.getElementById('parentProfile').innerHTML =
-    '<div class="row"><span>والد</span><span>' + p.first + ' ' + p.last + '</span></div>' +
-    '<div class="row"><span>فرزند</span><span>' + p.child + ' (' + p.cClass + ')</span></div>' +
-    '<div class="row"><span>کد ملی</span><span>' + p.nid + '</span></div>' +
-    '<div class="row"><span>شماره</span><span>' + p.phone + '</span></div>';
+  const finalChildId = childIdSelect || childIdInput;
+  
+  if (!first || !last || !finalChildId || !phone) { err.textContent = 'همه فیلدها الزامی است.'; return; }
+  const child = DB.get('users', []).find(u => u.id === finalChildId);
+  if (!child) { err.textContent = 'دانش‌آموزی با این آیدی یافت نشد.'; return; }
+  
+  document.getElementById('parentProfile').innerHTML = `<div class="row"><span>والد</span><span>${first} ${last}</span></div><div class="row"><span>فرزند</span><span>${child.name} (${child.grade})</span></div><div class="row"><span>شماره</span><span>${phone}</span></div>`;
   showParentTab('grades');
-}
-
-function showParentTab(tab) {
-  const user = DB.get('currentUser', {});
+  goPage('page-parent-panel');
+      }
+  function showParentTab(tab) {
   const content = document.getElementById('parentContent');
   if (tab === 'grades') {
-    const all = DB.get('grades', []).filter(g => g.phone === user.phone);
-    content.innerHTML = all.length ? all.map(gradeCard).join('')
-      : '<p class="subtitle" style="text-align:center">هنوز نمره‌ای برای فرزند شما ثبت نشده است.</p>';
+    const all = DB.get('grades', []);
+    content.innerHTML = all.length ? all.map(g => `<div class="item-card grade"><div class="title">📊 ${g.subject} — نمره: ${g.score}</div><div class="meta">دانش‌آموز: ${g.studentName}</div></div>`).join('') : '<p class="subtitle" style="color:#000;">هنوز نمره‌ای ثبت نشده است.</p>';
   } else {
     const all = DB.get('homeworks', []);
-    content.innerHTML = all.length ? all.map(hwCard).join('')
-      : '<p class="subtitle" style="text-align:center">هنوز تکلیفی ارسال نشده است.</p>';
+    content.innerHTML = all.length ? all.map(h => `<div class="item-card"><div class="title">📚 ${h.title}</div><div class="body-text">${h.text}</div></div>`).join('') : '<p class="subtitle" style="color:#000;">هنوز تکلیفی ارسال نشده است.</p>';
   }
 }
 
-/* ====== ثبت‌نام معلم + OTP ====== */
-let teacherDraft = null, teacherOtp = null;
-
-function submitTeacherPhone() {
+function submitTeacher() {
   const first  = document.getElementById('t_first').value.trim();
   const last   = document.getElementById('t_last').value.trim();
   const grades = document.getElementById('t_grades').value.trim();
-  const nid    = document.getElementById('t_national').value.trim();
   const phone  = document.getElementById('t_phone').value.trim();
   const err    = document.getElementById('tErr');
-  if (!first || !last || !grades) { err.textContent = 'همه فیلدها الزامی است.'; return; }
-  if (!/^\d{10}$/.test(nid)) { err.textContent = 'کد ملی ۱۰ رقمی وارد کنید.'; return; }
-  if (!/^0\d{10}$/.test(phone)) { err.textContent = 'شماره تلفن معتبر نیست.'; return; }
-  err.textContent = '';
-  teacherDraft = { first, last, grades, nid, phone, role:'teacher', createdAt: Date.now() };
-  teacherOtp = String(Math.floor(10000 + Math.random() * 90000));
-  document.getElementById('t_otpHint').innerHTML =
-    '📱 (شبیه‌سازی پیامک) کد: <b style="font-size:18px">' + teacherOtp + '</b>';
-  document.getElementById('tOtpErr').textContent = '';
-  goPage('page-teacher-otp');
-}
-
-function submitTeacherOtp() {
-  const code = document.getElementById('t_otp').value.trim();
-  const err  = document.getElementById('tOtpErr');
-  if (code !== teacherOtp) { err.textContent = 'کد صحیح نیست.'; return; }
-  err.textContent = '';
-  DB.set('currentUser', teacherDraft);
-  const teachers = DB.get('teachers', []);
-  teachers.push(teacherDraft); DB.set('teachers', teachers);
-  document.getElementById('teacherWelcome').textContent =
-    'خوش آمدید ' + teacherDraft.first + ' ' + teacherDraft.last + ' عزیز';
+  if (!first || !last || !grades || !phone) { err.textContent = 'همه فیلدها الزامی است.'; return; }
+  
+  document.getElementById('teacherWelcome').textContent = `خوش آمدید ${first} ${last} عزیز`;
+  loadStudentsForGrade();
   goPage('page-teacher-panel');
+    }
+  function loadStudentsForGrade() {
+  const users = DB.get('users', []).filter(u => u.role === 'student');
+  const select = document.getElementById('g_student');
+  if (users.length === 0) { select.innerHTML = '<option value="">هیچ دانش‌آموزی ثبت‌نام نکرده</option>'; return; }
+  select.innerHTML = '<option value="">انتخاب کنید...</option>' + users.map(u => `<option value="${u.id}">${u.name} - ${u.grade}</option>`).join('');
 }
 
-/* ====== ارسال نمره ====== */
 function sendGrade() {
-  const first   = document.getElementById('g_first').value.trim();
-  const last    = document.getElementById('g_last').value.trim();
+  const studentId = document.getElementById('g_student').value;
   const subject = document.getElementById('g_subject').value.trim();
   const score   = document.getElementById('g_score').value.trim();
-  const phone   = document.getElementById('g_phone').value.trim();
   const err     = document.getElementById('gErr');
-  if (!first || !last || !subject || !score || !phone) {
-    err.style.color = '#e74c3c';
-    err.textContent = 'همه فیلدها الزامی است.'; return;
-  }
-  if (!/^0\d{10}$/.test(phone)) {
-    err.style.color = '#e74c3c';
-    err.textContent = 'شماره معتبر نیست.'; return;
-  }
-  const grades = DB.get('grades', []);
-  grades.push({ first, last, subject, score, phone, createdAt: Date.now() });
+  if (!studentId || !subject || !score) { err.textContent = 'همه فیلدها الزامی است.'; return; }
+  
+  const student = DB.get('users', []).find(u => u.id === studentId);
+  if (!student) { err.textContent = 'دانش‌آموز یافت نشد.'; return; }
+
+  const grades = DB.get('grades', []); 
+  grades.push({ studentId, studentName: student.name, subject, score, createdAt: Date.now() }); 
   DB.set('grades', grades);
-  ['g_first','g_last','g_subject','g_score','g_phone'].forEach(id => document.getElementById(id).value = '');
-  err.style.color = '#27ae60';
-  err.textContent = '✅ نمره با موفقیت برای دانش‌آموز و والدین ثبت شد.';
+  
+  ['g_subject','g_score'].forEach(id => document.getElementById(id).value = '');
+  err.style.color = '#27ae60'; err.textContent = '✅ نمره ثبت شد.'; 
   setTimeout(() => { err.textContent = ''; }, 2500);
-}
-
-/* ====== ارسال تکلیف ====== */
-let hwMode = 'text';
-
-function openHwForm(mode) {
-  hwMode = mode;
-  const textWrap  = document.getElementById('hwTextWrap');
-  const mediaWrap = document.getElementById('hwMediaWrap');
-  const title     = document.getElementById('hwFormTitle');
-  textWrap.classList.add('hidden');
-  mediaWrap.classList.add('hidden');
-  if (mode === 'text')  { textWrap.classList.remove('hidden');  title.textContent = '📝 ارسال تکلیف متنی'; }
-  if (mode === 'media') { mediaWrap.classList.remove('hidden'); title.textContent = '🎥 ارسال ویدیو / عکس'; }
-  if (mode === 'both')  { textWrap.classList.remove('hidden'); mediaWrap.classList.remove('hidden'); title.textContent = '📝🎥 ارسال متن + ویدیو'; }
-  document.getElementById('hw_title').value = '';
-  document.getElementById('hw_text').value = '';
-  document.getElementById('hw_file').value = '';
-  document.getElementById('hwErr').textContent = '';
-  goPage('page-hw-form');
 }
 
 function sendHw() {
   const title = document.getElementById('hw_title').value.trim();
-  const err   = document.getElementById('hwErr');
   const text  = document.getElementById('hw_text').value.trim();
-  const fileInput = document.getElementById('hw_file');
-  const file  = fileInput.files[0];
-
-  if (!title) { err.textContent = 'عنوان تکلیف الزامی است.'; return; }
-  if ((hwMode === 'text' || hwMode === 'both') && !text) {
-    err.textContent = 'متن تکلیف را وارد کنید.'; return;
-  }
-  if ((hwMode === 'media' || hwMode === 'both') && !file) {
-    err.textContent = 'یک ویدیو یا عکس انتخاب کنید.'; return;
-  }
-
-  const save = (dataUrl, type) => {
-    const homeworks = DB.get('homeworks', []);
-    const teacher = DB.get('currentUser', {});
-    homeworks.push({
-      title,
-      text: (hwMode === 'text' || hwMode === 'both') ? text : '',
-      media: dataUrl || '',
-      mediaType: type || '',
-      teacher: teacher.first + ' ' + teacher.last,
-      createdAt: Date.now()
-    });
-    DB.set('homeworks', homeworks);
-    err.style.color = '#27ae60';
-    err.textContent = '✅ تکلیف با موفقیت ارسال شد.';
-    setTimeout(() => {
-      err.textContent = '';
-      err.style.color = '';
-      goPage('page-teacher-panel');
-    }, 1200);
-  };
-
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = e => save(e.target.result, file.type.startsWith('video') ? 'video' : 'image');
-    reader.onerror = () => { err.textContent = 'خطا در خواندن فایل.'; };
-    reader.readAsDataURL(file);
-  } else {
-    save(null, null);
-  }
-}
-
-/* ====== کارت‌های نمایش ====== */
-function gradeCard(g) {
-  return '<div class="item-card grade">' +
-    '<div class="title">📊 ' + g.subject + ' — نمره: ' + g.score + '</div>' +
-    '<div class="meta">دانش‌آموز: ' + g.first + ' ' + g.last + '</div>' +
-    '<div class="meta">تاریخ: ' + new Date(g.createdAt).toLocaleString('fa-IR') + '</div>' +
-    '</div>';
-}
-
-function hwCard(h) {
-  let mediaHtml = '';
-  if (h.media) {
-    if (h.mediaType === 'video') {
-      mediaHtml = '<video src="' + h.media + '" controls></video>';
-    } else {
-      mediaHtml = '<img src="' + h.media + '" alt="عکس تکلیف">';
+  const err   = document.getElementById('hwErr');
+  if (!title || !text) { err.textContent = 'عنوان و متن الزامی است.'; return; }
+  
+  const homeworks = DB.get('homeworks', []); 
+  homeworks.push({ title, text, createdAt: Date.now() });
+  DB.set('homeworks', homeworks);
+  
+  document.getElementById('hw_title').value = ''; document.getElementById('hw_text').value = '';
+  err.style.color = '#27ae60'; err.textContent = '✅ تکلیف ارسال شد.';
+  setTimeout(() => { err.textContent = ''; goPage('page-teacher-panel'); }, 1200);
     }
-  }
-  return '<div class="item-card ' + (h.mediaType === 'video' ? 'video' : '') + '">' +
-    '<div class="title">📚 ' + h.title + '</div>' +
-    (h.text ? '<div class="body-text">' + h.text.replace(/</g,'&lt;') + '</div>' : '') +
-    mediaHtml +
-    '<div class="meta">معلم: ' + h.teacher + '</div>' +
-    '<div class="meta">تاریخ: ' + new Date(h.createdAt).toLocaleString('fa-IR') + '</div>' +
-    '</div>';
+  function logout() { 
+  if (!confirm('از حساب خارج می‌شوید؟')) return; 
+  localStorage.removeItem('currentUser'); 
+  goPage('page-welcome'); 
 }
 
-/* ====== خروج ====== */
-function logout() {
-  if (!confirm('از حساب خارج می‌شوید؟')) return;
-  localStorage.removeItem('currentUser');
-  localStorage.removeItem('currentPhone');
-  goPage('page-welcome');
-}
-
-/* ====== جلوگیری از زوم ناخواسته ====== */
 document.addEventListener('gesturestart', e => e.preventDefault());
 </script>
-
 </body>
 </html>
